@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "linkedin-cli"
+version = "0.1.0"
+description = "LinkedIn from your terminal. Post, comment, connect, analyze — all from the CLI."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Ander Turing", email = "anderturing@gmail.com" },
+]
+keywords = ["linkedin", "cli", "automation", "social-media", "playwright"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "click>=8.1",
+    "playwright>=1.40",
+    "rich>=13.0",
+    "apscheduler>=3.10",
+    "cryptography>=41.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.1",
+]
+
+[project.scripts]
+linkedin = "linkedin_cli.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/anderturing-debug/linkedin-cli"
+Repository = "https://github.com/anderturing-debug/linkedin-cli"
+Issues = "https://github.com/anderturing-debug/linkedin-cli/issues"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

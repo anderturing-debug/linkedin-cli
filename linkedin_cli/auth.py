@@ -75,8 +75,8 @@ def login(headless: bool = False) -> bool:
 
 def check_session() -> bool:
     """Return ``True`` if a valid session exists without opening a visible browser."""
-    bm = get_browser(headless=True)
     try:
+        bm = get_browser(headless=True)
         bm.start()
         logged_in = bm.is_logged_in()
         bm.stop()
